@@ -1,0 +1,31 @@
+# Local Git configuration
+#
+# This file overrides settings from:
+#   ~/.config/git/config
+#
+# To inspect the final configuration run:
+#   git config --list --show-origin
+#
+# The base configuration is managed by chezmoi and follows the
+# XDG config standard. If you want to override settings or add
+# context-specific identities, you can do so here.
+#
+# Examples:
+#
+# Different identity for work projects
+#
+# [includeIf "gitdir:~/Projects/Work/"]
+#     path = ~/.config/git/config.work
+#
+# Disable commit signing somewhere
+#
+# [includeIf "gitdir:~/Projects/Random/"]
+#     path = ~/.config/git/config.unsigned
+#
+# Or override settings directly:
+#
+# [user]
+#     email = "alternate@example.org"
+#
+# [commit]
+#     gpgsign = false

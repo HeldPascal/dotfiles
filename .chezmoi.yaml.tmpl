@@ -1,0 +1,8 @@
+{{- $name := promptStringOnce . "name" "Your name" -}}
+{{- $email := promptStringOnce . "email" "Your email" -}}
+{{- $gpgSigningKey := promptStringOnce . "gpg_signing_key" "Your GPG signing key (optional)" "" -}}
+
+data:
+  name: {{ $name | quote }}
+  email: {{ $email | quote }}
+  gpg_signing_key: {{ $gpgSigningKey | quote }}

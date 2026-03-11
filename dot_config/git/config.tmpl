@@ -1,0 +1,35 @@
+[user]
+    name = {{ .name | quote }}
+    email = {{ .email | quote }}
+{{- if .gpg_signing_key }}
+    signingkey = {{ .gpg_signing_key | quote }}
+{{- end }}
+
+[commit]
+{{- if .gpg_signing_key }}
+    gpgsign = true
+{{- else }}
+    gpgsign = false
+{{- end }}
+
+[init]
+    defaultBranch = main
+
+[pull]
+    rebase = false
+
+[push]
+    default = simple
+
+[fetch]
+    prune = true
+
+[merge]
+    conflictstyle = zdiff3
+
+[rerere]
+    enabled = true
+
+[core]
+    autocrlf = input
+    excludesfile = ~/.config/git/ignore
